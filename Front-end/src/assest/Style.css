@@ -1,0 +1,552 @@
+.my-reservations {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.my-reservations h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #333;
+}
+
+.reservation-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 15px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.reservation-card h4 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: #222;
+}
+
+.reservation-card p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.status.confirmed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+
+
+
+/* Reservation Form Styling */
+.reservation-form {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reservation-form label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.reservation-form input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.reservation-form input[type="date"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.reservation-form button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reservation-form button:hover {
+  background: #0056b3;
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .reservation-form {
+    padding: 15px;
+  }
+}
+
+
+
+
+/* Room Card Styling */
+.room-card {
+  width: 250px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.room-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.room-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.room-content h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.room-content p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.room-price {
+  font-weight: bold;
+  margin-top: 5px;
+  color: #007bff;
+}
+
+.room-link {
+  margin-top: auto;
+  text-decoration: none;
+  font-weight: bold;
+  color: #fff;
+  background: #007bff;
+  padding: 8px;
+  text-align: center;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.room-link:hover {
+  background: #0056b3;
+}
+
+
+
+/* Room Details Page */
+.room-details {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.room-details h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.room-details-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.room-details-description {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 1rem;
+}
+
+.room-details-price {
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+
+
+/* Create Room Page */
+.create-room {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.create-room h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.create-room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.create-room-form input,
+.create-room-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.create-room-form input:focus,
+.create-room-form textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.create-room-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.create-room-form button {
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-room-form button:hover {
+  background: #0056b3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .create-room {
+    padding: 15px;
+  }
+}
+
+
+
+
+/* Dashboard / Admin Reservations */
+.dashboard {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.reservation-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.reservation-card h4 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: #222;
+}
+
+.reservation-card p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.reservation-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.reservation-actions button {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fff;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reservation-actions button:hover {
+  background: #0056b3;
+}
+
+.reservation-actions button.cancel {
+  background: #dc3545;
+}
+
+.reservation-actions button.cancel:hover {
+  background: #a71d2a;
+}
+
+/* Status badges (confirmed, pending, canceled) */
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.status.confirmed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.canceled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+
+
+
+
+/* Home Page */
+.home {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.home h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+/* Grid layout for room cards */
+.rooms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+
+
+
+/* Login Page */
+.login-page {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.login-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.login-form button {
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-form button:hover {
+  background: #0056b3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .login-page {
+    padding: 20px;
+  }
+}
+
+
+
+
+
+/* Register Page */
+.register-page {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.register-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.register-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.register-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.register-form button {
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.register-form button:hover {
+  background: #0056b3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .register-page {
+    padding: 20px;
+  }
+}
